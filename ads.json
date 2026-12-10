@@ -1,0 +1,131 @@
+{
+  "enabled": true,
+  "ads": [
+    {
+      "id": "tist-sobriety-tracker",
+      "active": true,
+      "icon": "",
+      "headline": "TIST: Sobriety Tracker for Android",
+      "description": "From the same developer — a 100% local, privacy-focused sobriety tracker with live timers and milestones. Join the closed beta.",
+      "cta": "Join Beta",
+      "url": "https://karimuq.github.io/website/testing.html"
+    },
+    {
+      "id": "speedometer",
+      "active": true,
+      "icon": "",
+      "headline": "GPS Speedometer for Android",
+      "description": "Real-time speed tracking and trip velocity metrics with responsive HUD dials. Now in Android closed beta.",
+      "cta": "Join Beta",
+      "url": "https://karimuq.github.io/website/testing.html"
+    },
+    {
+      "id": "currency-converter",
+      "active": true,
+      "icon": "",
+      "headline": "Offline Currency Converter for Android",
+      "description": "Fast multi-currency exchange tool with offline rate caching, from the same developer. Try the closed beta.",
+      "cta": "Test on Android",
+      "url": "https://karimuq.github.io/website/testing.html"
+    },
+    {
+      "id": "bmi-calculator",
+      "active": true,
+      "icon": "",
+      "headline": "Private BMI Calculator for Android",
+      "description": "Simple, private Body Mass Index tracking with zero clutter. Help test the Android closed beta.",
+      "cta": "Join Beta",
+      "url": "https://karimuq.github.io/website/testing.html"
+    },
+    {
+      "id": "tap-to-add",
+      "active": true,
+      "icon": "",
+      "headline": "Tap to Add — Minimal Tally Counter",
+      "description": "A clean, fast tally counter app for Android from the same developer. Join the closed beta.",
+      "cta": "Test on Android",
+      "url": "https://karimuq.github.io/website/testing.html"
+    },
+    {
+      "id": "generun",
+      "active": true,
+      "icon": "",
+      "headline": "Generun — Random Number Picker",
+      "description": "A lightweight, instant random number picker for Android. Now open for closed beta testing.",
+      "cta": "Join Beta",
+      "url": "https://karimuq.github.io/website/testing.html"
+    },
+    {
+      "id": "file-converter",
+      "active": true,
+      "icon": "",
+      "headline": "Convert files 100% offline on Windows",
+      "description": "From the same developer — convert images, audio, video, and documents locally with zero cloud latency.",
+      "cta": "View App",
+      "url": "https://karimuq.github.io/website/projects-apps.html"
+    },
+    {
+      "id": "the-lock-in-detector",
+      "active": true,
+      "icon": "",
+      "headline": "The Lock In Detector for Desktop",
+      "description": "Stay focused with an offline AI webcam utility that detects phone distractions while you work.",
+      "cta": "View App",
+      "url": "https://karimuq.github.io/website/projects-apps.html"
+    },
+    {
+      "id": "media-downloader",
+      "active": true,
+      "icon": "",
+      "headline": "Universal Media Downloader for Desktop",
+      "description": "Archive videos and audio locally with a clean desktop utility powered by yt-dlp.",
+      "cta": "View App",
+      "url": "https://karimuq.github.io/website/projects-apps.html"
+    },
+    {
+      "id": "scroll-player",
+      "active": true,
+      "icon": "",
+      "headline": "Scroll Player for Windows",
+      "description": "An offline scrolling media player built for fluid local video viewing and playlist queues.",
+      "cta": "View App",
+      "url": "https://karimuq.github.io/website/projects-apps.html"
+    },
+    {
+      "id": "paperlight",
+      "active": true,
+      "icon": "",
+      "headline": "Paperlight — Privacy-First Scanner",
+      "description": "Turn camera captures into clean, shareable PDFs locally without cloud uploads.",
+      "cta": "View App",
+      "url": "https://karimuq.github.io/website/projects-apps.html"
+    },
+    {
+      "id": "video-audio-converter",
+      "active": true,
+      "icon": "",
+      "headline": "Video & Audio Converter for Android",
+      "description": "Convert video and audio files privately and locally between common formats on Android.",
+      "cta": "View App",
+      "url": "https://karimuq.github.io/website/projects-apps.html"
+    },
+    {
+      "id": "stock-tracker",
+      "active": true,
+      "icon": "",
+      "headline": "Stock Tracker for Android",
+      "description": "Monitor asset prices, market trends, and trade positions in one clean mobile app.",
+      "cta": "View App",
+      "url": "https://karimuq.github.io/website/projects-apps.html"
+    },
+    {
+      "id": "life-events-meme-generator",
+      "active": true,
+      "icon": "",
+      "headline": "Life Events Meme Generator",
+      "description": "Create the viral \"Life events\" graph meme in your browser with an interactive draggable curve.",
+      "cta": "Try It",
+      "url": "https://karimuq.github.io/website/projects-apps.html"
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Native Ad Banner Demo</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+
+        /* App theme tokens (example). Map these to your app's palette. */
+        --bg: #f3f4f6;
+        --surface: #ffffff;
+        --text: #111827;
+        --muted: #6b7280;
+        --border: #e5e7eb;
+        --accent: #2563eb;
+        --on-accent: #ffffff;
+
+        /* Banner theme mapping */
+        --ad-bg: var(--surface);
+        --ad-text: var(--text);
+        --ad-subtext: var(--muted);
+        --ad-btn-bg: var(--accent);
+        --ad-btn-text: var(--on-accent);
+        --ad-border: var(--border);
+        --ad-radius: 12px;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #111111;
+          --surface: #1c1c1e;
+          --text: #f5f5f7;
+          --muted: rgba(255, 255, 255, 0.72);
+          --border: rgba(255, 255, 255, 0.12);
+          --accent: #ffffff;
+          --on-accent: #111111;
+        }
+      }
+
+      /* Manual theme override for the demo */
+      :root[data-theme="light"] {
+        color-scheme: light;
+        --bg: #f3f4f6;
+        --surface: #ffffff;
+        --text: #111827;
+        --muted: #6b7280;
+        --border: #e5e7eb;
+        --accent: #2563eb;
+        --on-accent: #ffffff;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #111111;
+        --surface: #1c1c1e;
+        --text: #f5f5f7;
+        --muted: rgba(255, 255, 255, 0.72);
+        --border: rgba(255, 255, 255, 0.12);
+        --accent: #ffffff;
+        --on-accent: #111111;
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 24px;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.4;
+      }
+      .container {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0 0 4px;
+      }
+      .sub {
+        margin: 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .toolbar {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      button.ctrl {
+        padding: 8px 12px;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text);
+        background: transparent;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      button.ctrl:hover { background: rgba(127,127,127,0.08); }
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+      }
+      .label {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin: 0 0 10px;
+      }
+      .banner-slot {
+        min-height: 76px;
+      }
+      .note {
+        margin: 14px 0 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 12px;
+      }
+      .meta {
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+        display: grid;
+        gap: 6px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .meta strong { color: var(--text); font-weight: 600; }
+      .status-ok { color: #16a34a; }
+      .status-muted { color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div>
+          <h1>Native ad banner</h1>
+          <p class="sub">Self-hosted feed &middot; self-exclusion &middot; 5-hour dismiss cooldown &middot; silent fail</p>
+        </div>
+        <div class="toolbar">
+          <button class="ctrl" id="theme-toggle" type="button">Toggle theme</button>
+          <button class="ctrl" id="reset-dismiss" type="button">Reset dismiss cooldown</button>
+        </div>
+      </header>
+
+      <div class="panel">
+        <p class="label">Banner preview</p>
+
+        <div class="banner-slot" id="banner-slot">
+          <!--
+            src    = hosted ads.json feed
+            app-id = this app's id from ads.json (prevents self-promotion).
+                     Change it to the current app's real id when integrating.
+          -->
+          <native-ad-banner
+            id="demo-banner"
+            src="https://karimuq.github.io/PC-ADS/ads.json"
+            app-id="demo-app"
+          ></native-ad-banner>
+        </div>
+
+        <p class="note" id="status-note"></p>
+
+        <div class="meta">
+          <div><strong>Feed:</strong> <code>https://karimuq.github.io/PC-ADS/ads.json</code></div>
+          <div><strong>App ID (self-excluded):</strong> <code id="meta-app-id">demo-app</code> <span class="status-muted">(change to this app's real id)</span></div>
+          <div><strong>Dismiss key:</strong> <code>localStorage["native_ad_dismissed_until"]</code> (5 hours / 18,000,000 ms)</div>
+          <div><strong>Cooldown status:</strong> <span id="cooldown-status"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./native-ad-banner.js"></script>
+    <script>
+      (function () {
+        var STORAGE_KEY = "native_ad_dismissed_until";
+        var FEED_URL = "https://karimuq.github.io/PC-ADS/ads.json";
+        var APP_ID = "demo-app";
+
+        var slot = document.getElementById("banner-slot");
+        var statusNote = document.getElementById("status-note");
+        var cooldownStatus = document.getElementById("cooldown-status");
+        var themeToggle = document.getElementById("theme-toggle");
+        var resetBtn = document.getElementById("reset-dismiss");
+
+        function getDismissedUntil() {
+          try { return Number(localStorage.getItem(STORAGE_KEY) || 0); }
+          catch (e) { return 0; }
+        }
+
+        function isDismissed() {
+          return Date.now() < getDismissedUntil();
+        }
+
+        function formatRemaining(ms) {
+          var totalMin = Math.ceil(ms / 60000);
+          var h = Math.floor(totalMin / 60);
+          var m = totalMin % 60;
+          if (h <= 0) return m + " min";
+          return h + "h " + m + "m";
+        }
+
+        function refreshStatus() {
+          var until = getDismissedUntil();
+          var remaining = until - Date.now();
+          if (remaining > 0) {
+            cooldownStatus.innerHTML = '<span class="status-muted">Dismissed — reappears in ' + formatRemaining(remaining) + '</span>';
+            statusNote.textContent = "Banner is hidden by the 5-hour dismiss cooldown. Click \"Reset dismiss cooldown\" to preview it again.";
+          } else {
+            cooldownStatus.innerHTML = '<span class="status-ok">Active (no cooldown)</span>';
+            statusNote.textContent = "If the banner is empty, the feed may be unreachable, disabled, or have no eligible ads. CTA clicks open in the default external browser.";
+          }
+        }
+
+        function mountBanner() {
+          // Remove any existing banner and mount a fresh one so it re-reads storage/feed.
+          var existing = document.getElementById("demo-banner");
+          if (existing) existing.remove();
+          var el = document.createElement("native-ad-banner");
+          el.id = "demo-banner";
+          el.setAttribute("src", FEED_URL);
+          el.setAttribute("app-id", APP_ID);
+          slot.appendChild(el);
+        }
+
+        themeToggle.addEventListener("click", function () {
+          var root = document.documentElement;
+          var current = root.getAttribute("data-theme");
+          if (current === "dark") root.setAttribute("data-theme", "light");
+          else if (current === "light") root.setAttribute("data-theme", "dark");
+          else {
+            // No manual override yet: pick the opposite of system preference.
+            var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+            root.setAttribute("data-theme", prefersDark ? "light" : "dark");
+          }
+        });
+
+        resetBtn.addEventListener("click", function () {
+          try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+          mountBanner();
+          refreshStatus();
+        });
+
+        // Refresh status when the banner is dismissed (close button removes it).
+        var observer = new MutationObserver(function () {
+          refreshStatus();
+        });
+        observer.observe(slot, { childList: true });
+
+        refreshStatus();
+      })();
+    </script>
+  </body>
+</html>
+
+

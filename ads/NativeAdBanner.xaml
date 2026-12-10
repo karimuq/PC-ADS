@@ -1,0 +1,110 @@
+<!-- NativeAdBanner.xaml (WinUI 3)
+     Port of the web native-ad-banner. Match Brush resources to your app theme.
+     Usage:
+       <controls:NativeAdBanner
+           Src="https://karimuq.github.io/PC-ADS/ads.json"
+           AppId="file-converter" />
+-->
+<UserControl
+    x:Class="YourApp.Controls.NativeAdBanner"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    d:DesignWidth="720"
+    d:DesignHeight="96">
+
+    <!--
+      Theme mapping (override in your app resources):
+        AdBannerBackgroundBrush  -> card background   (e.g. {ThemeResource CardBackgroundFillColorDefaultBrush})
+        AdBannerBorderBrush      -> card border       (e.g. {ThemeResource CardStrokeColorDefaultBrush})
+        AdBannerTextBrush        -> headline text     (e.g. {ThemeResource TextFillColorPrimaryBrush})
+        AdBannerSubtextBrush     -> description text  (e.g. {ThemeResource TextFillColorSecondaryBrush})
+        AdBannerButtonBrush      -> CTA background    (e.g. {ThemeResource AccentFillColorDefaultBrush})
+        AdBannerButtonTextBrush  -> CTA text          (e.g. {ThemeResource TextOnAccentFillColorPrimaryBrush})
+    -->
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="AdBannerBackgroundBrush" Color="#FF1C1C1E" />
+        <SolidColorBrush x:Key="AdBannerBorderBrush" Color="#1AFFFFFF" />
+        <SolidColorBrush x:Key="AdBannerTextBrush" Color="#FFFFFFFF" />
+        <SolidColorBrush x:Key="AdBannerSubtextBrush" Color="#B8FFFFFF" />
+        <SolidColorBrush x:Key="AdBannerButtonBrush" Color="#FFFFFFFF" />
+        <SolidColorBrush x:Key="AdBannerButtonTextBrush" Color="#FF111111" />
+    </UserControl.Resources>
+
+    <Border
+        Background="{StaticResource AdBannerBackgroundBrush}"
+        BorderBrush="{StaticResource AdBannerBorderBrush}"
+        BorderThickness="1"
+        CornerRadius="12"
+        Padding="14,12">
+        <Grid ColumnSpacing="14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Border x:Name="IconContainer" Grid.Column="0" Width="44" Height="44" CornerRadius="10">
+                <Image
+                    x:Name="IconImage"
+                    Width="44"
+                    Height="44"
+                    Stretch="UniformToFill" />
+            </Border>
+
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock
+                        x:Name="HeadlineText"
+                        FontSize="14"
+                        FontWeight="SemiBold"
+                        Foreground="{StaticResource AdBannerTextBrush}"
+                        TextWrapping="NoWrap"
+                        TextTrimming="CharacterEllipsis"
+                        MaxLines="1" />
+                    <TextBlock
+                        Text="Ad"
+                        FontSize="11"
+                        VerticalAlignment="Bottom"
+                        Foreground="{StaticResource AdBannerSubtextBrush}" />
+                </StackPanel>
+                <TextBlock
+                    x:Name="DescriptionText"
+                    FontSize="12"
+                    Foreground="{StaticResource AdBannerSubtextBrush}"
+                    TextWrapping="WrapWholeWords"
+                    MaxLines="2"
+                    TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Spacing="8">
+                <Button
+                    x:Name="CtaButton"
+                    Click="CtaButton_Click"
+                    Background="{StaticResource AdBannerButtonBrush}"
+                    Foreground="{StaticResource AdBannerButtonTextBrush}"
+                    Padding="14,8"
+                    CornerRadius="8"
+                    FontSize="12"
+                    FontWeight="SemiBold"
+                    Content="Learn More" />
+                <Button
+                    x:Name="CloseButton"
+                    Click="CloseButton_Click"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Foreground="{StaticResource AdBannerSubtextBrush}"
+                    Width="28"
+                    Height="28"
+                    Padding="0"
+                    FontSize="16"
+                    Content="&#x00D7;"
+                    ToolTipService.ToolTip="Dismiss for 5 hours"
+                    AutomationProperties.Name="Close ad" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>
+
