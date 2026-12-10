@@ -126,6 +126,15 @@
       "description": "Create the viral \"Life events\" graph meme in your browser with an interactive draggable curve.",
       "cta": "Try It",
       "url": "https://karimuq.github.io/website/projects-apps.html"
+    },
+    {
+      "id": "professional-website",
+      "active": true,
+      "icon": "",
+      "headline": "Need a Professional Website?",
+      "description": "Custom, responsive websites for your business. Browse drafts of recent client work and get in touch.",
+      "cta": "View Drafts",
+      "url": "https://karimuq.github.io/website/projects-websites.html"
     }
   ]
 }
