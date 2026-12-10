@@ -4,7 +4,7 @@
     {
       "id": "tist-sobriety-tracker",
       "active": true,
-      "icon": "",
+      "icon": "https://karimuq.github.io/website/assets/tist/icon.png",
       "headline": "TIST: Sobriety Tracker for Android",
       "description": "From the same developer \u2014 a 100% local, privacy-focused sobriety tracker with live timers and milestones. Join the closed beta.",
       "cta": "Join Beta",
@@ -13,7 +13,7 @@
     {
       "id": "speedometer",
       "active": true,
-      "icon": "",
+      "icon": "https://karimuq.github.io/website/assets/speedometer/icon.png",
       "headline": "GPS Speedometer for Android",
       "description": "Real-time speed tracking and trip velocity metrics with responsive HUD dials. Now in Android closed beta.",
       "cta": "Join Beta",
@@ -22,7 +22,7 @@
     {
       "id": "currency-converter",
       "active": true,
-      "icon": "",
+      "icon": "https://karimuq.github.io/website/assets/currency-converter/icon.png",
       "headline": "Offline Currency Converter for Android",
       "description": "Fast multi-currency exchange tool with offline rate caching, from the same developer. Try the closed beta.",
       "cta": "Test on Android",
@@ -31,7 +31,7 @@
     {
       "id": "bmi-calculator",
       "active": true,
-      "icon": "",
+      "icon": "https://karimuq.github.io/website/assets/bmi-calculator/icon.png",
       "headline": "Private BMI Calculator for Android",
       "description": "Simple, private Body Mass Index tracking with zero clutter. Help test the Android closed beta.",
       "cta": "Join Beta",
@@ -40,7 +40,7 @@
     {
       "id": "tap-to-add",
       "active": true,
-      "icon": "",
+      "icon": "https://karimuq.github.io/website/assets/tap-to-add/icon.png",
       "headline": "Tap to Add \u2014 Minimal Tally Counter",
       "description": "A clean, fast tally counter app for Android from the same developer. Join the closed beta.",
       "cta": "Test on Android",
@@ -49,7 +49,7 @@
     {
       "id": "generun",
       "active": true,
-      "icon": "",
+      "icon": "https://karimuq.github.io/website/assets/generun/icon.png",
       "headline": "Generun \u2014 Random Number Picker",
       "description": "A lightweight, instant random number picker for Android. Now open for closed beta testing.",
       "cta": "Join Beta",
@@ -58,7 +58,7 @@
     {
       "id": "file-converter",
       "active": true,
-      "icon": "",
+      "icon": "https://karimuq.github.io/website/assets/file-converter/logo.png",
       "headline": "Convert files 100% offline on Windows",
       "description": "From the same developer \u2014 convert images, audio, video, and documents locally with zero cloud latency.",
       "cta": "View App",
@@ -76,7 +76,7 @@
     {
       "id": "media-downloader",
       "active": true,
-      "icon": "",
+      "icon": "https://karimuq.github.io/website/assets/media-downloader/icon.png",
       "headline": "Universal Media Downloader for Desktop",
       "description": "Archive videos and audio locally with a clean desktop utility powered by yt-dlp.",
       "cta": "View App",
@@ -85,7 +85,7 @@
     {
       "id": "scroll-player",
       "active": true,
-      "icon": "",
+      "icon": "https://karimuq.github.io/website/assets/scroll-player/logo.png",
       "headline": "Scroll Player for Windows",
       "description": "An offline scrolling media player built for fluid local video viewing and playlist queues.",
       "cta": "View App",
@@ -103,7 +103,7 @@
     {
       "id": "video-audio-converter",
       "active": true,
-      "icon": "",
+      "icon": "https://karimuq.github.io/website/assets/video-audio-converter/icon.png",
       "headline": "Video & Audio Converter for Android",
       "description": "Convert video and audio files privately and locally between common formats on Android.",
       "cta": "View App",
@@ -112,7 +112,7 @@
     {
       "id": "stock-tracker",
       "active": true,
-      "icon": "",
+      "icon": "https://karimuq.github.io/website/assets/stock-tracker/icon.png",
       "headline": "Stock Tracker for Android",
       "description": "Monitor asset prices, market trends, and trade positions in one clean mobile app.",
       "cta": "View App",
@@ -130,7 +130,7 @@
     {
       "id": "professional-website",
       "active": true,
-      "icon": "",
+      "icon": "https://karimuq.github.io/website/favicon.ico",
       "headline": "Need a Professional Website?",
       "description": "Custom, responsive websites for your business. Browse drafts of recent client work and get in touch.",
       "cta": "View Drafts",
